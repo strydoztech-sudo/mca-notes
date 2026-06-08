@@ -1,0 +1,59 @@
+.nav {
+  display: none; /* hidden on desktop */
+}
+
+@media (max-width: 600px) {
+  .nav {
+    display: flex;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    gap: 3px;
+    transition: background 0.15s;
+    border-bottom: 3px solid transparent;
+  }
+
+  .tab:hover {
+    background: var(--purple-50);
+  }
+
+  .tab.active {
+    border-bottom-color: var(--unit-color, #7F77DD);
+    background: var(--purple-50);
+  }
+
+  .icon {
+    font-size: 16px;
+    color: var(--gray-400);
+    line-height: 1;
+  }
+
+  .tab.active .icon {
+    color: var(--unit-color, #7F77DD);
+  }
+
+  .label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--gray-400);
+    letter-spacing: 0.02em;
+  }
+
+  .tab.active .label {
+    color: var(--unit-color, #7F77DD);
+    font-weight: 600;
+  }
+}

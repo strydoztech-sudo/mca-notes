@@ -1,0 +1,36 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--gray-50);
+}
+
+/* ── Desktop (4 columns side by side) ── */
+.main-layout {
+  display: grid;
+  grid-template-columns: 180px 220px 200px 1fr;
+  flex: 1;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* ── Tablet (2 columns: sidebar + stacked rest) ── */
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 160px 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+}
+
+/* ── Mobile (single column, tab-based) ── */
+@media (max-width: 600px) {
+  .app-layout {
+    height: 100dvh;
+  }
+  .main-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+  }
+}
